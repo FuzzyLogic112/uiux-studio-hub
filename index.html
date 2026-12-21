@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN" data-wide data-style="editorial">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>AI UI/UX 工作室 · 17大开源神器</title>
+    <meta
+      name="description"
+      content="17 大开源 UI/UX 神器交互式导航站：按审美规范、原型组件、微交互、浏览器验收四个篇章筛选，一键组合你的 AI 前端套件并生成安装命令与 AI Coding Prompt。"
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#FAF6EE" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#12100E" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <style>
+      body {
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+    </style>
+    <script>
+      // 在首帧渲染前恢复主题与三合一设计风格（editorial / hardware / aurora），避免闪烁
+      (function () {
+        try {
+          var t = localStorage.getItem('uiux-theme');
+          if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+          }
+          var s = localStorage.getItem('uiux_hub_style');
+          if (s === 'editorial' || s === 'hardware' || s === 'aurora') {
+            document.documentElement.setAttribute('data-style', s);
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/index-BuLIFGlW.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/charts-DtcwuFwE.js">
+    <link rel="modulepreload" crossorigin href="./assets/motion-BRq4kF_n.js">
+    <link rel="modulepreload" crossorigin href="./assets/dnd-DJ84RhdT.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-qIaIfwaR.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
