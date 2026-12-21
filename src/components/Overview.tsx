@@ -12,6 +12,63 @@ import {
 import { cn, formatFullNumber, formatWan } from '../lib/utils';
 import { SectionHeading } from './SectionHeading';
 import type { StageId } from '../types/tool';
+import type { StyleId } from '../hooks/useStyle';
+
+/** 图表配色随当前风格 × 深浅主题切换（与 CSS Token 保持一致） */
+interface ChartPalette {
+  top4: string;
+  rest: string;
+  muted: string;
+  track: string;
+  cursor: string;
+  segments: string[];
+  legendTop: string;
+  legendRest: string;
+}
+
+function getChartPalette(styleId: StyleId, isDark: boolean): ChartPalette {
+  if (styleId === 'hardware') {
+    return {
+      top4: isDark ? '#FF5A1F' : '#FF4D00',
+      rest: isDark ? '#A1A1A6' : '#1D1D1F',
+      muted: isDark ? '#A1A1A6' : '#6E6E73',
+      track: isDark ? 'rgba(245,245,247,0.08)' : 'rgba(29,29,31,0.06)',
+      cursor: isDark ? 'rgba(255,90,31,0.10)' : 'rgba(255,77,0,0.07)',
+      segments: isDark
+        ? ['#FF5A1F', '#F5F5F7', '#8E8E93', '#48484A']
+        : ['#FF4D00', '#1D1D1F', '#86868B', '#C7C7CC'],
+      legendTop: 'Orange',
+      legendRest: 'Graphite',
+    };
+  }
+  if (styleId === 'aurora') {
+    return {
+      top4: isDark ? '#06B6D4' : '#0891B2',
+      rest: isDark ? '#8B5CF6' : '#7C3AED',
+      muted: isDark ? '#94A3B8' : '#475569',
+      track: isDark ? 'rgba(248,250,252,0.07)' : 'rgba(15,23,42,0.06)',
+      cursor: isDark ? 'rgba(139,92,246,0.14)' : 'rgba(124,58,237,0.08)',
+      segments: isDark
+        ? ['#8B5CF6', '#06B6D4', '#A78BFA', '#22D3EE']
+        : ['#7C3AED', '#06B6D4', '#A78BFA', '#67E8F9'],
+      legendTop: 'Cyan',
+      legendRest: 'Violet',
+    };
+  }
+  /* Editorial Luxury：深林绿 #1B4332 / 古铜金 #C5A46D；夜间书房 #52B788 / #C5A46D */
+  return {
+    top4: '#C5A46D',
+    rest: isDark ? '#52B788' : '#1B4332',
+    muted: isDark ? '#A39A8C' : '#5E584F',
+    track: isDark ? 'rgba(242,236,225,0.06)' : 'rgba(22,20,18,0.05)',
+    cursor: isDark ? 'rgba(197,164,109,0.08)' : 'rgba(27,67,50,0.05)',
+    segments: isDark
+      ? ['#52B788', '#C5A46D', '#2D6A4F', '#9A8051']
+      : ['#1B4332', '#C5A46D', '#2D6A4F', '#A98A57'],
+    legendTop: 'Brass',
+    legendRest: 'Forest',
+  };
+}
 
 const SHORT_LABELS: Record<string, string> = {
   'ui-ux-pro-max': 'UI UX Pro Max',
@@ -84,7 +141,7 @@ function ChartTooltip({ active, payload }: ChartTooltipProps) {
   const datum = payload?.[0]?.payload;
   if (!active || !datum) return null;
   return (
-    <div className="rounded-[4px] border border-line bg-surface px-3.5 py-2.5 shadow-elev">
+    <div className="rounded-card border border-line bg-surface px-3.5 py-2.5 shadow-elev">
       <p className="font-serif text-[14px] font-bold text-ink">{datum.fullName}</p>
       <p className="mt-0.5 font-mono text-[9.5px] uppercase tracking-[0.14em] text-muted">
         Chapter 0{datum.stageIndex} · {datum.stageName}
@@ -102,19 +159,19 @@ function ChartTooltip({ active, payload }: ChartTooltipProps) {
 
 interface OverviewProps {
   isDark: boolean;
+  styleId: StyleId;
   activeStage: StageId | 'all';
   onPickStage: (stage: StageId | 'all') => void;
 }
 
-export function Overview({ isDark, activeStage, onPickStage }: OverviewProps) {
-  /* 社论金融版式图表配色：深林绿 #1B4332 / 古铜金 #C5A46D；夜间书房 #52B788 / #C5A46D */
-  const FOREST = isDark ? '#52B788' : '#1B4332';
-  const BRONZE = '#C5A46D';
-  const MUTED = isDark ? '#A39A8C' : '#5E584F';
-  const TRACK = isDark ? 'rgba(242,236,225,0.06)' : 'rgba(22,20,18,0.05)';
-  const SEGMENT_COLORS = isDark
-    ? ['#52B788', '#C5A46D', '#2D6A4F', '#9A8051']
-    : ['#1B4332', '#C5A46D', '#2D6A4F', '#A98A57'];
+export function Overview({ isDark, styleId, activeStage, onPickStage }: OverviewProps) {
+  /* 图表配色随时切换：editorial 古铜金/森林绿 · hardware 信号橙/石墨 · aurora 青/紫 */
+  const palette = useMemo(() => getChartPalette(styleId, isDark), [styleId, isDark]);
+  const FOREST = palette.rest;
+  const BRONZE = palette.top4;
+  const MUTED = palette.muted;
+  const TRACK = palette.track;
+  const SEGMENT_COLORS = palette.segments;
 
   const chartData = useMemo<ChartDatum[]>(
     () =>
@@ -145,7 +202,7 @@ export function Overview({ isDark, activeStage, onPickStage }: OverviewProps) {
   }, []);
 
   return (
-    <section id="overview" className="relative scroll-mt-32 border-t border-line py-16 sm:py-24">
+    <section id="overview" className="relative scroll-mt-44 border-t border-line py-16 sm:py-24 md:scroll-mt-32">
       <div className="container-page">
         <SectionHeading
           eyebrow="01 · 全景概览"
@@ -209,9 +266,7 @@ export function Overview({ isDark, activeStage, onPickStage }: OverviewProps) {
                     />
                     <Tooltip
                       content={<ChartTooltip />}
-                      cursor={{
-                        fill: isDark ? 'rgba(197,164,109,0.08)' : 'rgba(27,67,50,0.05)',
-                      }}
+                      cursor={{ fill: palette.cursor }}
                     />
                     <Bar
                       dataKey="stars"
@@ -229,7 +284,9 @@ export function Overview({ isDark, activeStage, onPickStage }: OverviewProps) {
               </div>
               <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-line px-3 pt-3 font-mono text-[9px] uppercase tracking-[0.14em] text-muted sm:px-2">
                 <span>Source · GitHub REST API · Verified {STARS_VERIFIED_AT}</span>
-                <span>Brass = Top 4 · Forest = Remaining 13</span>
+                <span>
+                  {palette.legendTop} = Top 4 · {palette.legendRest} = Remaining 13
+                </span>
               </div>
             </div>
           </div>
@@ -310,7 +367,7 @@ export function Overview({ isDark, activeStage, onPickStage }: OverviewProps) {
                       onClick={() => onPickStage(selected ? 'all' : stage.id)}
                       aria-pressed={selected}
                       className={cn(
-                        'group flex w-full items-center gap-3 rounded-[3px] border p-2.5 text-left transition-all duration-300 ease-editorial',
+                        'group flex w-full items-center gap-3 rounded-card border p-2.5 text-left transition-all duration-300 ease-editorial',
                         selected
                           ? 'border-forest bg-forest/[0.06] shadow-card'
                           : 'border-line bg-surface hover:border-line-strong hover:bg-recessed/50',
@@ -318,9 +375,9 @@ export function Overview({ isDark, activeStage, onPickStage }: OverviewProps) {
                     >
                       <span
                         className={cn(
-                          'grid h-9 w-9 shrink-0 place-items-center rounded-[3px] border font-serif text-[15px] italic leading-none transition-colors duration-300',
+                          'grid h-9 w-9 shrink-0 place-items-center rounded-chip border font-serif text-[15px] italic leading-none transition-colors duration-300',
                           selected
-                            ? 'border-forest bg-forest text-paper'
+                            ? 'border-forest bg-forest text-on-accent'
                             : 'border-line bg-recessed text-bronze-ink',
                         )}
                       >

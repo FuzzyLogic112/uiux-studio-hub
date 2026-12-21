@@ -3,7 +3,14 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
+  /* ══════════════════════════════════════════════════════════════════
+     三合一实时换肤 · 设计 Token（3 Styles × 2 Themes）
+     html[data-style="editorial" | "hardware" | "aurora"] × html.dark
+     ══════════════════════════════════════════════════════════════════ */
+
+  /* ── Style 1 (Default) · Editorial Luxury · 暖羊皮纸（浅色） ── */
+  :root,
+  html[data-style='editorial'] {
     color-scheme: light;
     /* Editorial Luxury · 暖羊皮纸 (Warm Parchment) */
     --c-paper: 250 246 238; /* #FAF6EE 页面底色 */
@@ -19,14 +26,24 @@
     --c-bronze: 197 164 109; /* #C5A46D 古铜金（分隔线 / 篇章标记 / 进度线） */
     --c-bronze-ink: 138 106 53; /* #8A6A35 深青铜（小字高对比） */
     --c-ok: 22 101 52; /* #166534 */
-    --c-shadow: 22 20 18;
+    --c-on-accent: 250 246 238; /* 主强调上的文字（纸色） */
+    --c-panel-ink: 247 242 233; /* #F7F2E9 面板主文字 */
+    --c-panel-accent: 197 164 109; /* #C5A46D 面板强调 */
+
+    --font-display: Georgia, 'Songti SC', 'Noto Serif SC', 'Source Han Serif CN',
+      'Noto Serif CJK SC', 'Noto Serif CJK KR', 'STSong', 'SimSun', serif;
+    --radius-card: 4px;
+    --radius-btn: 4px;
+    --radius-chip: 3px;
+    --radius-code: 3px;
 
     --shadow-card: 0 1px 0 rgb(22 20 18 / 0.03), 0 1px 3px rgb(22 20 18 / 0.04);
     --shadow-elev: 0 2px 6px rgb(22 20 18 / 0.05), 0 14px 32px -14px rgb(22 20 18 / 0.16);
     --shadow-elev-lg: 0 6px 16px rgb(22 20 18 / 0.08), 0 32px 64px -24px rgb(22 20 18 / 0.28);
   }
 
-  .dark {
+  /* ── Style 1 · Editorial Luxury · 夜间书房（深色） ── */
+  html[data-style='editorial'].dark {
     color-scheme: dark;
     /* Evening Study · 夜间书房 */
     --c-paper: 18 16 14; /* #12100E 页面底色 */
@@ -42,11 +59,156 @@
     --c-bronze: 197 164 109; /* #C5A46D */
     --c-bronze-ink: 210 180 130; /* #D2B482 */
     --c-ok: 82 183 136; /* #52B788 */
-    --c-shadow: 0 0 0;
+    --c-on-accent: 18 16 14;
+    --c-panel-ink: 247 242 233;
+    --c-panel-accent: 197 164 109;
+
+    --font-display: Georgia, 'Songti SC', 'Noto Serif SC', 'Source Han Serif CN',
+      'Noto Serif CJK SC', 'Noto Serif CJK KR', 'STSong', 'SimSun', serif;
+    --radius-card: 4px;
+    --radius-btn: 4px;
+    --radius-chip: 3px;
+    --radius-code: 3px;
 
     --shadow-card: 0 1px 2px rgb(0 0 0 / 0.45);
     --shadow-elev: 0 2px 6px rgb(0 0 0 / 0.4), 0 14px 32px -14px rgb(0 0 0 / 0.65);
     --shadow-elev-lg: 0 6px 16px rgb(0 0 0 / 0.5), 0 32px 64px -24px rgb(0 0 0 / 0.75);
+  }
+
+  /* ── Style 2 · Hardware Manual · 工程手册风（浅色 · Industrial Paper） ── */
+  html[data-style='hardware'] {
+    color-scheme: light;
+    --c-paper: 245 245 247; /* #F5F5F7 industrial paper */
+    --c-surface: 255 255 255; /* #FFFFFF */
+    --c-recessed: 232 232 237; /* #E8E8ED */
+    --c-ink: 29 29 31; /* #1D1D1F */
+    --c-muted: 110 110 115; /* #6E6E73 */
+    --c-line: 210 210 215; /* #D2D2D7 */
+    --c-line-strong: 161 161 166; /* #A1A1A6 */
+    --c-forest: 255 77 0; /* #FF4D00 Signal Orange */
+    --c-forest-hover: 224 65 0; /* #E04100 */
+    --c-panel: 29 29 31; /* #1D1D1F */
+    --c-bronze: 255 77 0; /* #FF4D00（单一信号橙） */
+    --c-bronze-ink: 176 52 0; /* #B03400（浅底小字高对比） */
+    --c-ok: 36 138 61; /* #248A3D */
+    --c-on-accent: 17 17 19; /* 橙底深色字，对比度 > 5.3:1 */
+    --c-panel-ink: 245 245 247;
+    --c-panel-accent: 255 106 51; /* #FF6A33 */
+
+    --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text',
+      'Helvetica Neue', Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+      'Noto Sans SC', 'Noto Sans CJK SC', system-ui, sans-serif;
+    --radius-card: 16px; /* rounded-2xl */
+    --radius-btn: 9999px; /* rounded-full pill */
+    --radius-chip: 9999px;
+    --radius-code: 12px;
+
+    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.04), 0 1px 3px rgb(0 0 0 / 0.05);
+    --shadow-elev: 0 2px 8px rgb(0 0 0 / 0.06), 0 18px 40px -18px rgb(0 0 0 / 0.18);
+    --shadow-elev-lg: 0 12px 24px rgb(0 0 0 / 0.1), 0 40px 80px -28px rgb(0 0 0 / 0.3);
+  }
+
+  /* ── Style 2 · Hardware Manual · 夜间工作台（深色 · Night Bench） ── */
+  html[data-style='hardware'].dark {
+    color-scheme: dark;
+    --c-paper: 0 0 0; /* #000000 night bench */
+    --c-surface: 29 29 31; /* #1D1D1F */
+    --c-recessed: 44 44 46; /* #2C2C2E */
+    --c-ink: 245 245 247; /* #F5F5F7 */
+    --c-muted: 161 161 166; /* #A1A1A6 */
+    --c-line: 56 56 58; /* #38383A */
+    --c-line-strong: 99 99 102; /* #636366 */
+    --c-forest: 255 90 31; /* #FF5A1F Signal Orange */
+    --c-forest-hover: 255 112 61; /* #FF703D */
+    --c-panel: 17 17 19; /* #111113 */
+    --c-bronze: 255 90 31; /* #FF5A1F */
+    --c-bronze-ink: 255 138 91; /* #FF8A5B */
+    --c-ok: 48 209 88; /* #30D158 */
+    --c-on-accent: 17 17 19;
+    --c-panel-ink: 245 245 247;
+    --c-panel-accent: 255 112 61;
+
+    --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text',
+      'Helvetica Neue', Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+      'Noto Sans SC', 'Noto Sans CJK SC', system-ui, sans-serif;
+    --radius-card: 16px;
+    --radius-btn: 9999px;
+    --radius-chip: 9999px;
+    --radius-code: 12px;
+
+    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.6);
+    --shadow-elev: 0 2px 8px rgb(0 0 0 / 0.5), 0 18px 40px -18px rgb(0 0 0 / 0.8);
+    --shadow-elev-lg: 0 12px 24px rgb(0 0 0 / 0.6), 0 40px 80px -28px rgb(0 0 0 / 0.9);
+  }
+
+  /* ── Style 3 · Aurora Dark · 极光暗黑风（浅色变体 · Clean Light） ── */
+  html[data-style='aurora'] {
+    color-scheme: light;
+    --c-paper: 246 247 254; /* #F6F7FE */
+    --c-surface: 255 255 255; /* #FFFFFF（玻璃化后为半透明） */
+    --c-recessed: 237 239 250; /* #EDEFFA */
+    --c-ink: 15 23 42; /* #0F172A */
+    --c-muted: 71 85 105; /* #475569 */
+    --c-line: 208 214 232; /* #D0D6E8 */
+    --c-line-strong: 163 174 204; /* #A3AECC */
+    --c-forest: 124 58 237; /* #7C3AED violet（白字对比 5.7:1） */
+    --c-forest-hover: 109 40 217; /* #6D28D9 */
+    --c-panel: 30 27 75; /* #1E1B4B indigo night panel */
+    --c-bronze: 139 92 246; /* #8B5CF6 */
+    --c-bronze-ink: 109 40 217; /* #6D28D9 */
+    --c-ok: 5 150 105; /* #059669 */
+    --c-on-accent: 255 255 255;
+    --c-panel-ink: 248 250 252; /* #F8FAFC */
+    --c-panel-accent: 34 211 238; /* #22D3EE cyan */
+
+    --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial,
+      'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', 'Noto Sans CJK SC',
+      system-ui, sans-serif;
+    --radius-card: 12px; /* rounded-xl */
+    --radius-btn: 10px;
+    --radius-chip: 8px;
+    --radius-code: 10px;
+
+    --shadow-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 0 0 1px rgb(139 92 246 / 0.08);
+    --shadow-elev: 0 0 0 1px rgb(139 92 246 / 0.16), 0 8px 30px -10px rgb(6 182 212 / 0.18),
+      0 14px 36px -18px rgb(15 23 42 / 0.2);
+    --shadow-elev-lg: 0 0 0 1px rgb(139 92 246 / 0.2), 0 20px 50px -16px rgb(6 182 212 / 0.22),
+      0 32px 64px -24px rgb(15 23 42 / 0.3);
+  }
+
+  /* ── Style 3 · Aurora Dark · 极光暗黑风（默认深色 · Deep Space） ── */
+  html[data-style='aurora'].dark {
+    color-scheme: dark;
+    --c-paper: 7 7 13; /* #07070D deep space */
+    --c-surface: 17 17 27; /* #11111B glass surface */
+    --c-recessed: 23 23 37; /* #171725 */
+    --c-ink: 248 250 252; /* #F8FAFC */
+    --c-muted: 148 163 184; /* #94A3B8 */
+    --c-line: 51 65 85; /* #334155 */
+    --c-line-strong: 82 95 131; /* #525F83 */
+    --c-forest: 124 58 237; /* #7C3AED */
+    --c-forest-hover: 139 92 246; /* #8B5CF6 */
+    --c-panel: 17 17 27; /* #11111B */
+    --c-bronze: 139 92 246; /* #8B5CF6 violet */
+    --c-bronze-ink: 196 181 253; /* #C4B5FD */
+    --c-ok: 52 211 153; /* #34D399 */
+    --c-on-accent: 255 255 255;
+    --c-panel-ink: 248 250 252;
+    --c-panel-accent: 167 139 250; /* #A78BFA */
+
+    --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial,
+      'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', 'Noto Sans CJK SC',
+      system-ui, sans-serif;
+    --radius-card: 12px;
+    --radius-btn: 10px;
+    --radius-chip: 8px;
+    --radius-code: 10px;
+
+    --shadow-card: 0 0 0 1px rgb(139 92 246 / 0.16), 0 8px 28px -12px rgb(0 0 0 / 0.65);
+    --shadow-elev: 0 0 0 1px rgb(139 92 246 / 0.26), 0 0 32px -8px rgb(6 182 212 / 0.24),
+      0 16px 40px -16px rgb(0 0 0 / 0.7);
+    --shadow-elev-lg: 0 0 0 1px rgb(139 92 246 / 0.32), 0 0 48px -10px rgb(6 182 212 / 0.3),
+      0 32px 64px -24px rgb(0 0 0 / 0.8);
   }
 
   html {
@@ -62,14 +224,39 @@
     /* 极淡的纸面颗粒，让暖羊皮纸有手感但不抢戏 */
     background-image: radial-gradient(rgb(var(--c-ink) / 0.028) 0.5px, transparent 0.5px);
     background-size: 4px 4px;
+    background-attachment: fixed;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
   }
 
-  /* 社论衬线展示字体（与 tailwind font-serif 一致，供非 Tailwind 上下文使用） */
+  /* 工程手册风：极淡的工程坐标纸网格（纯 CSS，零图片） */
+  html[data-style='hardware'] body {
+    background-image:
+      linear-gradient(to right, rgb(var(--c-ink) / 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(var(--c-ink) / 0.045) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  /* 极光暗黑风：纯 CSS 径向极光网格背景（零外部图片） */
+  html[data-style='aurora'] body {
+    background-color: rgb(var(--c-paper));
+    background-image:
+      radial-gradient(60rem 42rem at 8% -6%, rgb(139 92 246 / 0.22), transparent 60%),
+      radial-gradient(48rem 36rem at 94% 4%, rgb(6 182 212 / 0.18), transparent 62%),
+      radial-gradient(56rem 40rem at 48% 108%, rgb(139 92 246 / 0.14), transparent 65%);
+    background-size: auto;
+  }
+
+  html[data-style='aurora']:not(.dark) body {
+    background-image:
+      radial-gradient(60rem 42rem at 8% -6%, rgb(139 92 246 / 0.14), transparent 60%),
+      radial-gradient(48rem 36rem at 94% 4%, rgb(6 182 212 / 0.12), transparent 62%),
+      radial-gradient(56rem 40rem at 48% 108%, rgb(139 92 246 / 0.1), transparent 65%);
+  }
+
+  /* 展示字体（随风格切换：社论衬线 / 系统无衬线） */
   .font-display {
-    font-family: Georgia, 'Songti SC', 'Noto Serif SC', 'Source Han Serif CN',
-      'Noto Serif CJK SC', 'Noto Serif CJK KR', 'STSong', 'SimSun', serif;
+    font-family: var(--font-display);
   }
 
   code,
@@ -107,9 +294,9 @@
     @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
   }
 
-  /* 暖羊皮纸 folio 卡片：1px 发丝描边 + 克制的纸面投影 */
+  /* folio 卡片：圆角随风格切换（editorial 4px / hardware 16px / aurora 12px） */
   .card-surface {
-    @apply rounded-[4px] border border-line bg-surface shadow-card;
+    @apply rounded-card border border-line bg-surface shadow-card;
   }
 
   /* 悬停时轻微抬起 + 描边加深（不做夸张位移） */
@@ -118,11 +305,11 @@
   }
 
   .code-surface {
-    @apply rounded-[3px] border border-line bg-recessed font-mono text-ink;
+    @apply rounded-code border border-line bg-recessed font-mono text-ink;
   }
 
   .chip {
-    @apply inline-flex items-center gap-1 rounded-[3px] border border-line px-2 py-0.5 font-mono text-[10.5px] font-medium leading-tight;
+    @apply inline-flex items-center gap-1 rounded-chip border border-line px-2 py-0.5 font-mono text-[10.5px] font-medium leading-tight;
   }
 
   .eyebrow {
@@ -134,15 +321,15 @@
   }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-[4px] px-5 py-2.5 text-sm font-semibold transition-all duration-300 ease-editorial active:translate-y-px disabled:pointer-events-none disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-btn px-5 py-2.5 text-sm font-semibold transition-all duration-300 ease-editorial active:translate-y-px disabled:pointer-events-none disabled:opacity-50;
   }
 
-  /* 深林绿矩形主按钮（4px 圆角）：纸色文字 + 极轻顶部高光 + 箭头右滑 4px */
+  /* 主强调按钮：形状随风格切换（社论 4px 矩形 → 工程手册 rounded-full 胶囊 → 极光 10px） */
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-[4px] border px-5 py-2.5 text-sm font-semibold transition-all duration-300 ease-editorial active:translate-y-px disabled:pointer-events-none disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-btn border px-5 py-2.5 text-sm font-semibold transition-all duration-300 ease-editorial active:translate-y-px disabled:pointer-events-none disabled:opacity-50;
     border-color: rgb(var(--c-forest));
     background-color: rgb(var(--c-forest));
-    color: rgb(var(--c-paper));
+    color: rgb(var(--c-on-accent));
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1), 0 1px 2px rgb(22 20 18 / 0.16);
   }
 
@@ -160,21 +347,21 @@
     transform: translateX(4px);
   }
 
-  /* 次级矩形按钮：透明底 + 发丝描边 */
+  /* 次级按钮：透明底 + 发丝描边 */
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-[4px] border px-5 py-2.5 text-sm font-semibold text-ink transition-all duration-300 ease-editorial hover:border-line-strong hover:bg-recessed active:translate-y-px disabled:pointer-events-none disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-btn border px-5 py-2.5 text-sm font-semibold text-ink transition-all duration-300 ease-editorial hover:border-line-strong hover:bg-recessed active:translate-y-px disabled:pointer-events-none disabled:opacity-50;
     border-color: rgb(var(--c-line));
     background-color: transparent;
   }
 
   .key-sm {
-    @apply inline-flex items-center justify-center gap-1.5 rounded-[4px] border px-3.5 py-2 text-xs font-semibold text-ink transition-all duration-300 ease-editorial hover:border-line-strong hover:bg-recessed active:translate-y-px;
+    @apply inline-flex items-center justify-center gap-1.5 rounded-btn border px-3.5 py-2 text-xs font-semibold text-ink transition-all duration-300 ease-editorial hover:border-line-strong hover:bg-recessed active:translate-y-px;
     border-color: rgb(var(--c-line));
     background-color: rgb(var(--c-surface));
   }
 
   .icon-btn {
-    @apply inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[4px] border text-ink transition-all duration-300 ease-editorial hover:border-line-strong hover:bg-recessed active:translate-y-px;
+    @apply inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-btn border text-ink transition-all duration-300 ease-editorial hover:border-line-strong hover:bg-recessed active:translate-y-px;
     border-color: rgb(var(--c-line));
     background-color: transparent;
   }
@@ -183,6 +370,158 @@
   .bronze-rule {
     @apply h-px w-full bg-bronze;
   }
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   风格专属视觉覆盖（仅作用于对应 data-style，不影响其它风格）
+   ══════════════════════════════════════════════════════════════════ */
+
+/* 社论稿纸横线只在社论风格出现 */
+html[data-style='hardware'] .bg-editorial-rules,
+html[data-style='aurora'] .bg-editorial-rules {
+  display: none;
+}
+
+/* ── 📓 工程手册风 Hardware Manual（Teenage Engineering × Apple.com） ── */
+html[data-style='hardware'] .italic {
+  font-style: normal;
+}
+
+html[data-style='hardware'] #top h1 {
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+/* 胶囊主按钮 + 顶部镜面高光 + 按压缩放 */
+html[data-style='hardware'] .btn-primary {
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.3) 0%, rgb(255 255 255 / 0) 52%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), inset 0 -1px 0 rgb(0 0 0 / 0.16),
+    0 1px 2px rgb(0 0 0 / 0.18), 0 8px 18px -8px rgb(var(--c-forest) / 0.65);
+}
+
+html[data-style='hardware'] .btn-primary:hover {
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.36) 0%, rgb(255 255 255 / 0) 52%);
+}
+
+html[data-style='hardware'] .btn-primary:active,
+html[data-style='hardware'] .btn:active,
+html[data-style='hardware'] .btn-ghost:active,
+html[data-style='hardware'] .key-sm:active,
+html[data-style='hardware'] .icon-btn:active {
+  transform: scale(0.97);
+  transition-duration: 120ms;
+}
+
+/* 01–17 等宽索引徽章 */
+html[data-style='hardware'] .folio-index {
+  display: inline-flex;
+  min-width: 34px;
+  height: 24px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 7px;
+  border: 1px solid rgb(var(--c-line-strong));
+  border-radius: 9999px;
+  background-color: rgb(var(--c-recessed));
+  color: rgb(var(--c-ink));
+  font-family: ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 工程手册风卡片：干净发丝描边 + 轻微顶部高光 */
+html[data-style='hardware'] .card-surface {
+  background-image: linear-gradient(180deg, rgb(var(--c-ink) / 0.025) 0%, transparent 36%);
+}
+
+html[data-style='hardware'] header {
+  box-shadow: 0 1px 0 rgb(var(--c-ink) / 0.06);
+}
+
+/* ── 🌌 极光暗黑风 Aurora Dark ── */
+/* 玻璃拟态表面：半透明 + 背景模糊 */
+html[data-style='aurora'] .bg-surface {
+  background-color: rgb(var(--c-surface) / 0.75);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+}
+
+html[data-style='aurora'] .bg-recessed {
+  background-color: rgb(var(--c-recessed) / 0.85);
+}
+
+html[data-style='aurora'] header {
+  background-color: rgb(var(--c-paper) / 0.72);
+  box-shadow: 0 1px 0 rgb(139 92 246 / 0.18);
+}
+
+/* 顶部阅读进度线：紫 → 青渐变（background-color 仍为 violet token） */
+html[data-style='aurora'] [data-reading-progress] {
+  background-image: linear-gradient(90deg, rgb(139 92 246), rgb(6 182 212));
+}
+
+/* 渐变展示大标题 */
+html[data-style='aurora'] #top h1 {
+  background-image: linear-gradient(100deg, #f8fafc 0%, #c4b5fd 38%, #67e8f9 72%, #f8fafc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+html[data-style='aurora']:not(.dark) #top h1 {
+  background-image: linear-gradient(100deg, #1e1b4b 0%, #7c3aed 40%, #0e7490 78%, #1e1b4b 100%);
+}
+
+html[data-style='aurora'] #top h1 span {
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* 主按钮：紫罗兰渐变 + 青/紫光晕 */
+html[data-style='aurora'] .btn-primary {
+  background-image: linear-gradient(135deg, rgb(124 58 237) 0%, rgb(99 102 241) 55%, rgb(139 92 246) 100%);
+  border-color: rgb(139 92 246 / 0.6);
+  box-shadow: 0 0 0 1px rgb(139 92 246 / 0.35), 0 8px 24px -8px rgb(139 92 246 / 0.65),
+    0 2px 8px -2px rgb(6 182 212 / 0.5), inset 0 1px 0 rgb(255 255 255 / 0.22);
+}
+
+html[data-style='aurora'] .btn-primary:hover {
+  background-image: linear-gradient(135deg, rgb(109 40 217) 0%, rgb(79 70 229) 55%, rgb(124 58 237) 100%);
+  border-color: rgb(139 92 246 / 0.8);
+}
+
+/* 摘要面板 / 页脚：深空玻璃 + 紫青光晕 */
+html[data-style='aurora'] .bg-panel {
+  background-image:
+    radial-gradient(28rem 16rem at 0% 0%, rgb(139 92 246 / 0.34), transparent 62%),
+    radial-gradient(24rem 14rem at 100% 100%, rgb(6 182 212 / 0.24), transparent 60%);
+  box-shadow: inset 0 0 0 1px rgb(139 92 246 / 0.35), inset 0 1px 0 rgb(255 255 255 / 0.08);
+}
+
+/* 玻璃卡的紫/青描边光晕（shadow token 已按风格切换，这里叠加 @supports 模糊） */
+html[data-style='aurora'] .card-surface,
+html[data-style='aurora'] #directory article {
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+}
+
+/* 极光风开关滑块：始终白/亮色，保证在紫色轨道上清晰 */
+html[data-style='aurora'] [role='switch'] > span {
+  background-color: #f8fafc;
+}
+
+/* 极光风 Toast：玻璃化 */
+html[data-style='aurora'] [data-sonner-toast] {
+  background-color: rgb(var(--c-surface) / 0.9) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
 }
 
 /* ────────────── 社论排版底纹与滚动条 ────────────── */

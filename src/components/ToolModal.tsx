@@ -58,7 +58,7 @@ export function ToolModal({ tool, selected, onToggle, onClose }: ToolModalProps)
         className="animate-fade-in absolute inset-0 cursor-default bg-[#161412]/55 backdrop-blur-[2px] dark:bg-black/75"
       />
 
-      <div className="animate-modal-in relative flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-t-[6px] border border-line bg-surface shadow-elev-lg sm:rounded-[4px]">
+      <div className="animate-modal-in relative flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-t-card border border-line bg-surface shadow-elev-lg sm:rounded-card">
         {/* 顶部 2px 古铜金线 */}
         <div aria-hidden="true" className="h-[2px] w-full shrink-0 bg-bronze" />
 
@@ -76,7 +76,7 @@ export function ToolModal({ tool, selected, onToggle, onClose }: ToolModalProps)
         <div className="thin-scrollbar overflow-y-auto p-5 sm:p-7">
           <div className="flex items-start justify-between gap-4">
             <div className="flex min-w-0 items-start gap-3.5">
-              <div className="grid h-14 w-14 shrink-0 place-items-center rounded-[4px] border border-line bg-recessed text-forest shadow-card">
+              <div className="grid h-14 w-14 shrink-0 place-items-center rounded-btn border border-line bg-recessed text-forest shadow-card">
                 <ToolIcon name={tool.icon} className="h-6 w-6" />
               </div>
               <div className="min-w-0">
@@ -87,7 +87,7 @@ export function ToolModal({ tool, selected, onToggle, onClose }: ToolModalProps)
                   >
                     {tool.name}
                   </h2>
-                  <span className="inline-flex items-center gap-1.5 rounded-[3px] border border-forest/30 bg-forest/[0.07] px-2 py-0.5 font-mono text-[10px] font-semibold text-forest">
+                  <span className="inline-flex items-center gap-1.5 rounded-chip border border-forest/30 bg-forest/[0.07] px-2 py-0.5 font-mono text-[10px] font-semibold text-forest">
                     <span className="font-serif italic">Ch. {ROMAN[tool.stage]}</span>
                     {CHAPTER_LABELS[tool.stage]}
                   </span>
@@ -123,7 +123,7 @@ export function ToolModal({ tool, selected, onToggle, onClose }: ToolModalProps)
 
           <p className="mt-5 text-[14px] leading-[1.9] text-muted">{tool.summary}</p>
 
-          <div className="mt-5 rounded-[3px] border border-line border-l-2 border-l-forest bg-recessed/60 p-4">
+          <div className="mt-5 rounded-card border border-line border-l-2 border-l-forest bg-recessed/60 p-4">
             <h3 className="spec-label text-bronze-ink">Why This One // 为什么选它</h3>
             <ul className="mt-3 space-y-2.5">
               {tool.highlights.map((highlight) => (
@@ -131,7 +131,7 @@ export function ToolModal({ tool, selected, onToggle, onClose }: ToolModalProps)
                   key={highlight}
                   className="flex items-start gap-2.5 text-[13px] leading-relaxed text-ink/90"
                 >
-                  <span className="mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-[3px] bg-forest text-paper">
+                  <span className="mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-chip bg-forest text-on-accent">
                     <Check className="h-2.5 w-2.5" strokeWidth={3} />
                   </span>
                   {highlight}

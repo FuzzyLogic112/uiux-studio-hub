@@ -63,7 +63,7 @@ export function Hero({ onExplore, onBuild, onPickStage }: HeroProps) {
   ];
 
   return (
-    <section id="top" className="relative overflow-hidden pb-6 pt-32">
+    <section id="top" className="relative overflow-hidden pb-6 pt-44 md:pt-32">
       {/* 背景：克制的稿纸横线，向下淡出 */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <div className="bg-editorial-rules mask-fade-b absolute inset-0 opacity-80" />
@@ -113,7 +113,7 @@ export function Hero({ onExplore, onBuild, onPickStage }: HeroProps) {
             className="mx-auto mt-5 max-w-2xl text-center text-[15px] leading-[1.9] text-muted sm:text-[16px]"
           >
             从审美规范、原型组件、微交互到浏览器验收——17 件经过核验的开源工具，按四个篇章精心编排。选出你的那一套，一键生成{' '}
-            <code className="rounded-[3px] border border-line bg-recessed px-1.5 py-0.5 font-mono text-[0.82em] font-medium text-ink">
+            <code className="rounded-chip border border-line bg-recessed px-1.5 py-0.5 font-mono text-[0.82em] font-medium text-ink">
               npm install
             </code>{' '}
             命令，以及可直接粘贴给 Codex / Claude / Cursor 的 AI Coding Prompt。

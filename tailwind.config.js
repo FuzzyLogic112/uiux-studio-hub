@@ -21,6 +21,17 @@ export default {
         bronze: token('--c-bronze'),
         'bronze-ink': token('--c-bronze-ink'),
         ok: token('--c-ok'),
+        /* 3-in-1 换肤 token：主强调上的文字 / 摘要面板文字与强调 */
+        'on-accent': token('--c-on-accent'),
+        'panel-ink': token('--c-panel-ink'),
+        'panel-accent': token('--c-panel-accent'),
+      },
+      borderRadius: {
+        /* 圆角随风格切换：editorial 4px / hardware 16px·full / aurora 12px */
+        card: 'var(--radius-card)',
+        btn: 'var(--radius-btn)',
+        chip: 'var(--radius-chip)',
+        code: 'var(--radius-code)',
       },
       boxShadow: {
         card: 'var(--shadow-card)',
@@ -28,18 +39,9 @@ export default {
         'elev-lg': 'var(--shadow-elev-lg)',
       },
       fontFamily: {
-        /* 社论衬线展示字体：Hero H1 / 分区标题 / 引用式大字 — 零外部 Google Fonts 请求 */
-        serif: [
-          'Georgia',
-          '"Songti SC"',
-          '"Noto Serif SC"',
-          '"Source Han Serif CN"',
-          '"Noto Serif CJK SC"',
-          '"Noto Serif CJK KR"',
-          '"STSong"',
-          '"SimSun"',
-          'serif',
-        ],
+        /* 展示字体由 --font-display 驱动：editorial 用社论衬线栈，hardware / aurora 用系统无衬线栈。
+           零外部 Google Fonts 请求。 */
+        serif: ['var(--font-display)'],
         sans: [
           '-apple-system',
           'BlinkMacSystemFont',

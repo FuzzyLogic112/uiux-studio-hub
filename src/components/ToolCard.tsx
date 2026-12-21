@@ -34,7 +34,7 @@ export function ToolCard({ tool, selected, onToggle, onOpen }: ToolCardProps) {
   return (
     <article
       className={cn(
-        'group relative min-w-0 overflow-hidden rounded-[4px] border bg-surface shadow-card transition-all duration-300 ease-editorial hover:border-line-strong hover:shadow-elev',
+        'group relative min-w-0 overflow-hidden rounded-card border bg-surface shadow-card transition-all duration-300 ease-editorial hover:border-line-strong hover:shadow-elev',
         selected ? 'border-forest/70' : 'border-line',
       )}
     >
@@ -50,7 +50,7 @@ export function ToolCard({ tool, selected, onToggle, onOpen }: ToolCardProps) {
       <div className="flex min-w-0">
         {/* 左侧 folio 编号栏（桌面端） */}
         <div className="hidden w-[76px] shrink-0 flex-col items-start border-r border-line/80 bg-recessed/40 px-4 py-5 sm:flex">
-          <span className="font-serif text-[30px] italic leading-none text-bronze-ink tabular-nums">
+          <span className="folio-index font-serif text-[30px] italic leading-none text-bronze-ink tabular-nums">
             {docIndex}
           </span>
           <span className="mt-2 font-mono text-[8.5px] uppercase tracking-[0.16em] text-muted">
@@ -67,7 +67,7 @@ export function ToolCard({ tool, selected, onToggle, onOpen }: ToolCardProps) {
         <div className="min-w-0 flex-1 p-4 sm:py-5 sm:pl-5 sm:pr-5">
           <div className="flex items-start justify-between gap-3">
             <div className="flex min-w-0 items-center gap-2.5">
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[3px] border border-line bg-recessed text-forest">
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-chip border border-line bg-recessed text-forest">
                 <ToolIcon name={tool.icon} className="h-[18px] w-[18px]" />
               </span>
               <div className="min-w-0 font-mono text-[9px] uppercase tracking-[0.16em] text-bronze-ink sm:text-[9.5px]">
@@ -107,7 +107,7 @@ export function ToolCard({ tool, selected, onToggle, onOpen }: ToolCardProps) {
             ))}
           </div>
 
-          <div className="mt-3.5 flex min-w-0 items-center gap-2 rounded-[3px] border border-line bg-recessed/80 py-1.5 pl-3 pr-1.5">
+          <div className="mt-3.5 flex min-w-0 items-center gap-2 rounded-chip border border-line bg-recessed/80 py-1.5 pl-3 pr-1.5">
             <code className="min-w-0 flex-1 truncate font-mono text-[11px] text-ink">
               <span className="mr-1.5 select-none text-bronze-ink">$</span>
               {tool.install[0]}
@@ -146,9 +146,9 @@ export function ToolCard({ tool, selected, onToggle, onOpen }: ToolCardProps) {
                 onClick={() => onToggle(tool.id)}
                 aria-pressed={selected}
                 className={cn(
-                  'inline-flex items-center justify-center gap-1.5 rounded-[4px] border px-3 py-1.5 text-[11.5px] font-semibold transition-all duration-300 ease-editorial active:translate-y-px',
+                  'inline-flex items-center justify-center gap-1.5 rounded-btn border px-3 py-1.5 text-[11.5px] font-semibold transition-all duration-300 ease-editorial active:translate-y-px',
                   selected
-                    ? 'border-forest bg-forest text-paper'
+                    ? 'border-forest bg-forest text-on-accent'
                     : 'border-line bg-transparent text-ink hover:border-forest hover:text-forest',
                 )}
               >

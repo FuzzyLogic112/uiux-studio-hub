@@ -42,7 +42,7 @@ const ROMAN = ['I', 'II', 'III', 'IV'] as const;
 
 export function Playground() {
   return (
-    <section id="lab" className="relative scroll-mt-32 border-t border-line py-16 sm:py-24">
+    <section id="lab" className="relative scroll-mt-44 border-t border-line py-16 sm:py-24 md:scroll-mt-32">
       <div className="container-page">
         <SectionHeading
           eyebrow="04 · 互动实验室"
@@ -114,7 +114,7 @@ function ToastLab() {
     <div className="card-surface relative flex h-full flex-col overflow-hidden p-5 sm:p-7">
       <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[2px] bg-bronze" />
       <div className="flex items-start gap-3.5">
-        <div className="grid h-10 w-10 shrink-0 place-items-center rounded-[3px] border border-line bg-recessed text-forest shadow-card">
+        <div className="grid h-10 w-10 shrink-0 place-items-center rounded-chip border border-line bg-recessed text-forest shadow-card">
           <BellRing className="h-5 w-5" />
         </div>
         <div>
@@ -240,7 +240,7 @@ function MotionLab() {
     <div className="card-surface relative flex h-full flex-col overflow-hidden p-5 sm:p-7">
       <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[2px] bg-bronze" />
       <div className="flex items-start gap-3.5">
-        <div className="grid h-10 w-10 shrink-0 place-items-center rounded-[3px] border border-line bg-recessed text-forest shadow-card">
+        <div className="grid h-10 w-10 shrink-0 place-items-center rounded-chip border border-line bg-recessed text-forest shadow-card">
           <Wand2 className="h-5 w-5" />
         </div>
         <div>
@@ -284,7 +284,7 @@ function MotionLab() {
         })}
       </div>
 
-      <div className="mt-4 flex items-center justify-between gap-3 rounded-[3px] border border-line bg-recessed/70 px-4 py-3">
+      <div className="mt-4 flex items-center justify-between gap-3 rounded-chip border border-line bg-recessed/70 px-4 py-3">
         <div>
           <p className="text-xs font-bold text-ink">弹簧物理 Spring</p>
           <p className="mt-0.5 font-mono text-[10px] text-muted">
@@ -298,13 +298,13 @@ function MotionLab() {
           aria-label="切换弹簧物理动效"
           onClick={() => setSpring((value) => !value)}
           className={cn(
-            'relative h-6 w-11 shrink-0 rounded-[4px] border transition-colors duration-300 ease-editorial active:translate-y-px',
+            'relative h-6 w-11 shrink-0 rounded-chip border transition-colors duration-300 ease-editorial active:translate-y-px',
             spring ? 'border-forest bg-forest' : 'border-line-strong bg-line',
           )}
         >
           <span
             className={cn(
-              'absolute left-[2px] top-1/2 h-[18px] w-[18px] -translate-y-1/2 rounded-[3px] bg-paper shadow-[0_1px_3px_rgba(0,0,0,0.3)] transition-transform duration-300 ease-editorial',
+              'absolute left-[2px] top-1/2 h-[18px] w-[18px] -translate-y-1/2 rounded-chip bg-paper shadow-[0_1px_3px_rgba(0,0,0,0.3)] transition-transform duration-300 ease-editorial',
               spring ? 'translate-x-[20px]' : 'translate-x-0',
             )}
           />
@@ -325,14 +325,14 @@ function MotionLab() {
                   exit={{ opacity: 0, scale: 0.9 }}
                   whileHover={spring ? { y: -6, scale: 1.03 } : { y: -2 }}
                   transition={transition}
-                  className="group cursor-default rounded-[3px] border border-line bg-surface p-3.5 shadow-card transition-shadow duration-300 ease-editorial hover:shadow-elev"
+                  className="group cursor-default rounded-card border border-line bg-surface p-3.5 shadow-card transition-shadow duration-300 ease-editorial hover:shadow-elev"
                 >
                   <div className="flex items-start gap-3">
                     <div
                       className={cn(
-                        'grid h-9 w-9 shrink-0 place-items-center rounded-[3px] border',
+                        'grid h-9 w-9 shrink-0 place-items-center rounded-chip border',
                         card.tone === 'forest'
-                          ? 'border-forest bg-forest text-paper'
+                          ? 'border-forest bg-forest text-on-accent'
                           : 'border-bronze/50 bg-bronze/15 text-bronze-ink',
                       )}
                     >
@@ -347,7 +347,7 @@ function MotionLab() {
                     <span className="chip bg-recessed text-ink">
                       <span
                         className={cn(
-                          'h-1.5 w-1.5 rounded-[1px]',
+                          'h-1.5 w-1.5 rounded-full',
                           card.status === 'done' ? 'bg-forest' : 'bg-bronze',
                         )}
                       />
@@ -499,7 +499,7 @@ function KanbanLab() {
       <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[2px] bg-bronze" />
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex items-start gap-3.5">
-          <div className="grid h-10 w-10 shrink-0 place-items-center rounded-[3px] border border-line bg-recessed text-forest shadow-card">
+          <div className="grid h-10 w-10 shrink-0 place-items-center rounded-chip border border-line bg-recessed text-forest shadow-card">
             <GripVertical className="h-5 w-5" />
           </div>
           <div>
@@ -534,15 +534,15 @@ function KanbanLab() {
 
       <p className="mt-4 font-mono text-[10px] leading-relaxed text-muted">
         支持鼠标与触屏拖拽；也支持键盘：
-        <kbd className="mx-1 rounded-[3px] border border-line bg-recessed px-1.5 py-0.5 font-mono text-[10px] text-ink">
+        <kbd className="mx-1 rounded-chip border border-line bg-recessed px-1.5 py-0.5 font-mono text-[10px] text-ink">
           Tab
         </kbd>
         聚焦手柄 →
-        <kbd className="mx-1 rounded-[3px] border border-line bg-recessed px-1.5 py-0.5 font-mono text-[10px] text-ink">
+        <kbd className="mx-1 rounded-chip border border-line bg-recessed px-1.5 py-0.5 font-mono text-[10px] text-ink">
           空格
         </kbd>
         拿起 → 方向键移动 →
-        <kbd className="mx-1 rounded-[3px] border border-line bg-recessed px-1.5 py-0.5 font-mono text-[10px] text-ink">
+        <kbd className="mx-1 rounded-chip border border-line bg-recessed px-1.5 py-0.5 font-mono text-[10px] text-ink">
           空格
         </kbd>
         放下。顺序会自动保存在本机。
@@ -562,7 +562,7 @@ function SortableStageColumn({ column, index }: { column: WorkflowColumn; index:
       ref={setNodeRef}
       style={{ transform: CSS.Transform.toString(transform), transition }}
       className={cn(
-        'relative flex flex-col rounded-[4px] border border-line bg-surface p-4 shadow-card transition-shadow duration-300 ease-editorial',
+        'relative flex flex-col rounded-card border border-line bg-surface p-4 shadow-card transition-shadow duration-300 ease-editorial',
         isDragging && 'z-30 border-forest/70 shadow-elev-lg ring-2 ring-forest/20',
       )}
     >
@@ -576,7 +576,7 @@ function SortableStageColumn({ column, index }: { column: WorkflowColumn; index:
         >
           <GripVertical className="h-4 w-4" />
         </button>
-        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-[3px] border border-line bg-recessed font-serif text-[15px] italic leading-none text-bronze-ink">
+        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-chip border border-line bg-recessed font-serif text-[15px] italic leading-none text-bronze-ink">
           {ROMAN[stage.index - 1]}
         </span>
         <div className="min-w-0 flex-1">
@@ -591,7 +591,7 @@ function SortableStageColumn({ column, index }: { column: WorkflowColumn; index:
         {column.tasks.map((task) => (
           <li
             key={task.id}
-            className="flex items-start gap-2 rounded-[2px] border border-line bg-recessed/60 px-2.5 py-2 text-[11.5px] leading-snug"
+            className="flex items-start gap-2 rounded-card border border-line bg-recessed/60 px-2.5 py-2 text-[11.5px] leading-snug"
           >
             <CircleCheck
               className={cn(

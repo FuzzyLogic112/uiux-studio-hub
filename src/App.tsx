@@ -8,6 +8,7 @@ import { StackBuilder } from './components/StackBuilder';
 import { Playground } from './components/Playground';
 import { Footer } from './components/Footer';
 import { useTheme } from './hooks/useTheme';
+import { useStyle } from './hooks/useStyle';
 import { useStack } from './hooks/useStack';
 import { useActiveSection } from './hooks/useActiveSection';
 import type { StageId } from './types/tool';
@@ -16,6 +17,7 @@ const SECTION_IDS = ['overview', 'directory', 'builder', 'lab'];
 
 export default function App() {
   const { theme, isDark, toggleTheme } = useTheme();
+  const { styleId, selectStyle } = useStyle();
   const stack = useStack();
   const activeSection = useActiveSection(SECTION_IDS);
   const [stageFilter, setStageFilter] = useState<StageId | 'all'>('all');
@@ -40,6 +42,8 @@ export default function App() {
       <Header
         isDark={isDark}
         onToggleTheme={toggleTheme}
+        styleId={styleId}
+        onSelectStyle={selectStyle}
         activeSection={activeSection}
         selectedCount={stack.selected.length}
         onNavigate={scrollTo}
@@ -51,7 +55,12 @@ export default function App() {
           onBuild={() => scrollTo('builder')}
           onPickStage={handlePickStage}
         />
-        <Overview isDark={isDark} activeStage={stageFilter} onPickStage={handlePickStage} />
+        <Overview
+          isDark={isDark}
+          styleId={styleId}
+          activeStage={stageFilter}
+          onPickStage={handlePickStage}
+        />
         <Directory
           stageFilter={stageFilter}
           onStageFilterChange={setStageFilter}
@@ -70,19 +79,18 @@ export default function App() {
 
       <Footer />
 
+      {/* Sonner Toast 直接读取当前风格的 CSS Token（表面 / 油墨 / 描边 / 圆角 / 阴影） */}
       <Toaster
         theme={theme}
         position="bottom-right"
         closeButton
         toastOptions={{
           style: {
-            borderRadius: '4px',
-            border: `1px solid ${isDark ? '#332D26' : '#DDD4C4'}`,
-            boxShadow: isDark
-              ? '0 10px 30px rgba(0,0,0,0.55)'
-              : '0 4px 10px rgba(22,20,18,0.06), 0 16px 36px rgba(22,20,18,0.10)',
-            background: isDark ? '#1B1815' : '#FFFDF9',
-            color: isDark ? '#F2ECE1' : '#161412',
+            borderRadius: 'var(--radius-card)',
+            border: '1px solid rgb(var(--c-line))',
+            boxShadow: 'var(--shadow-elev)',
+            background: 'rgb(var(--c-surface))',
+            color: 'rgb(var(--c-ink))',
             fontSize: '12.5px',
           },
         }}

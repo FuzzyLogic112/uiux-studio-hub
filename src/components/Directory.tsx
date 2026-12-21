@@ -107,7 +107,7 @@ export function Directory({
   };
 
   return (
-    <section id="directory" className="relative scroll-mt-32 border-t border-line py-16 sm:py-24">
+    <section id="directory" className="relative scroll-mt-44 border-t border-line py-16 sm:py-24 md:scroll-mt-32">
       <div className="container-page">
         <SectionHeading
           eyebrow="02 · 神器导航"
@@ -134,7 +134,7 @@ export function Directory({
                   onClick={() => onStageFilterChange('all')}
                   aria-pressed={stageFilter === 'all'}
                   className={cn(
-                    'flex w-full items-center gap-2.5 rounded-[3px] border px-3 py-2.5 text-left transition-all duration-300 ease-editorial',
+                    'flex w-full items-center gap-2.5 rounded-chip border px-3 py-2.5 text-left transition-all duration-300 ease-editorial',
                     stageFilter === 'all'
                       ? 'border-forest bg-forest/[0.06]'
                       : 'border-transparent hover:border-line hover:bg-surface',
@@ -159,7 +159,7 @@ export function Directory({
                       onClick={() => onStageFilterChange(stage.id)}
                       aria-pressed={active}
                       className={cn(
-                        'group flex w-full items-center gap-2.5 rounded-[3px] border px-3 py-2.5 text-left transition-all duration-300 ease-editorial',
+                        'group flex w-full items-center gap-2.5 rounded-chip border px-3 py-2.5 text-left transition-all duration-300 ease-editorial',
                         active
                           ? 'border-forest bg-forest/[0.06]'
                           : 'border-transparent hover:border-line hover:bg-surface',
@@ -206,7 +206,7 @@ export function Directory({
                     }}
                     placeholder="搜索神器、场景或用法…"
                     aria-label="搜索开源神器"
-                    className="h-10 w-full rounded-[3px] border border-line bg-surface pl-9 pr-10 text-[13px] text-ink placeholder:text-muted/70 transition-colors duration-300 ease-editorial focus:border-forest focus:outline-none focus:ring-2 focus:ring-forest/20"
+                    className="h-10 w-full rounded-chip border border-line bg-surface pl-9 pr-10 text-[13px] text-ink placeholder:text-muted/70 transition-colors duration-300 ease-editorial focus:border-forest focus:outline-none focus:ring-2 focus:ring-forest/20"
                   />
                   <span className="absolute right-2 top-1/2 flex -translate-y-1/2 items-center">
                     {query ? (
@@ -214,12 +214,12 @@ export function Directory({
                         type="button"
                         onClick={() => setQuery('')}
                         aria-label="清空搜索"
-                        className="grid h-6 w-6 place-items-center rounded-[3px] text-muted transition-colors hover:bg-recessed hover:text-ink"
+                        className="grid h-6 w-6 place-items-center rounded-chip text-muted transition-colors hover:bg-recessed hover:text-ink"
                       >
                         <X className="h-3.5 w-3.5" />
                       </button>
                     ) : (
-                      <kbd className="hidden rounded-[3px] border border-line bg-recessed px-1.5 py-0.5 font-mono text-[10px] text-muted sm:inline-block">
+                      <kbd className="hidden rounded-chip border border-line bg-recessed px-1.5 py-0.5 font-mono text-[10px] text-muted sm:inline-block">
                         /
                       </kbd>
                     )}
@@ -235,7 +235,7 @@ export function Directory({
                     value={sort}
                     onChange={(event) => setSort(event.target.value as SortKey)}
                     aria-label="排序方式"
-                    className="h-10 w-full appearance-none rounded-[3px] border border-line bg-surface pl-3 pr-8 text-[12.5px] font-medium text-ink transition-colors duration-300 ease-editorial focus:border-forest focus:outline-none focus:ring-2 focus:ring-forest/20"
+                    className="h-10 w-full appearance-none rounded-chip border border-line bg-surface pl-3 pr-8 text-[12.5px] font-medium text-ink transition-colors duration-300 ease-editorial focus:border-forest focus:outline-none focus:ring-2 focus:ring-forest/20"
                   >
                     {SORT_OPTIONS.map((option) => (
                       <option key={option.value} value={option.value}>
@@ -286,7 +286,7 @@ export function Directory({
               </div>
             ) : (
               <div className="card-surface flex flex-col items-center justify-center px-6 py-20 text-center">
-                <div className="grid h-12 w-12 place-items-center rounded-[4px] border border-line bg-recessed text-bronze-ink">
+                <div className="grid h-12 w-12 place-items-center rounded-card border border-line bg-recessed text-bronze-ink">
                   <SearchX className="h-5 w-5" />
                 </div>
                 <h3 className="mt-4 font-serif text-xl font-bold text-ink">没有找到匹配的神器</h3>

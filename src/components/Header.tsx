@@ -1,6 +1,8 @@
 import { ArrowRight, Github, Moon, Sun } from 'lucide-react';
 import { motion, useScroll, useSpring } from 'motion/react';
 import { cn } from '../lib/utils';
+import type { StyleId } from '../hooks/useStyle';
+import { StyleSwitcher } from './StyleSwitcher';
 
 const NAV_ITEMS = [
   { id: 'overview', label: '全景概览', code: '01' },
@@ -12,15 +14,19 @@ const NAV_ITEMS = [
 interface HeaderProps {
   isDark: boolean;
   onToggleTheme: () => void;
+  styleId: StyleId;
+  onSelectStyle: (id: StyleId) => void;
   activeSection: string;
   selectedCount: number;
   onNavigate: (id: string) => void;
 }
 
-/** 社论报头式导航：左侧衬线字母徽标 + ISSUE NO. 01 · 2026，中部文字链接，右侧主题切换 + 深林绿 CTA */
+/** 编辑部报头式导航：衬线字母徽标 + ISSUE NO. 01 · 2026，中部文字链接，右侧 3 合 1 风格切换 + 主题切换 + 主 CTA */
 export function Header({
   isDark,
   onToggleTheme,
+  styleId,
+  onSelectStyle,
   activeSection,
   selectedCount,
   onNavigate,
@@ -33,7 +39,7 @@ export function Header({
 
   return (
     <>
-      {/* 视口最顶部 2px 古铜金阅读进度线 */}
+      {/* 视口最顶部 2px 阅读进度线（社论古铜金 / 手册信号橙 / 极光紫青渐变） */}
       <motion.div
         data-reading-progress
         aria-hidden="true"
@@ -44,14 +50,14 @@ export function Header({
       <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-paper/90 pt-[2px] backdrop-blur-md">
         <div className="container-page">
           <div className="flex h-16 items-center justify-between gap-2">
-            {/* 左：衬线字母徽标 + 刊号 */}
+            {/* 左：字母徽标 + 刊号 */}
             <button
               type="button"
               onClick={() => onNavigate('top')}
               className="group flex min-w-0 shrink items-center gap-2.5 text-left"
               aria-label="回到顶部"
             >
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[4px] border border-forest bg-forest font-serif text-[15px] font-bold italic leading-none text-paper shadow-card transition-colors duration-300 ease-editorial group-hover:bg-forest-hover">
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-btn border border-forest bg-forest font-serif text-[15px] font-bold italic leading-none text-on-accent shadow-card transition-colors duration-300 ease-editorial group-hover:bg-forest-hover">
                 17
               </span>
               <span className="min-w-0 leading-none">
@@ -91,7 +97,7 @@ export function Header({
                     </span>
                     <span>{item.label}</span>
                     {'showCount' in item && item.showCount ? (
-                      <span className="inline-flex h-[17px] min-w-[19px] items-center justify-center rounded-[3px] bg-forest px-1 font-mono text-[9.5px] font-bold leading-none text-paper">
+                      <span className="inline-flex h-[17px] min-w-[19px] items-center justify-center rounded-chip bg-forest px-1 font-mono text-[9.5px] font-bold leading-none text-on-accent">
                         {selectedCount}
                       </span>
                     ) : null}
@@ -100,21 +106,23 @@ export function Header({
               })}
             </nav>
 
-            {/* 右：主题切换 + 矩形深林绿 CTA */}
+            {/* 右：风格切换（lg+） + GitHub + 主题切换 + 主 CTA */}
             <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+              <StyleSwitcher variant="desktop" styleId={styleId} onSelect={onSelectStyle} />
+
               <a
                 href="https://github.com/dambrubaba/directory-boilerplate"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="基座模板 GitHub 仓库"
                 title="基于 dambrubaba/directory-boilerplate (MIT) 二次开发"
-                className="icon-btn hidden h-8 w-8 lg:inline-flex"
+                className="icon-btn hidden h-8 w-8 xl:inline-flex"
               >
                 <Github className="h-3.5 w-3.5" />
               </a>
 
               <div
-                className="flex items-center rounded-[4px] border border-line bg-surface p-0.5"
+                className="flex items-center rounded-btn border border-line bg-surface p-0.5"
                 role="group"
                 aria-label="主题切换"
               >
@@ -127,7 +135,7 @@ export function Header({
                   aria-pressed={!isDark}
                   title={isDark ? '切换到浅色模式' : '浅色模式（当前）'}
                   className={cn(
-                    'grid h-7 w-7 place-items-center rounded-[3px] transition-colors duration-300 ease-editorial active:translate-y-px',
+                    'grid h-7 w-7 place-items-center rounded-chip transition-colors duration-300 ease-editorial active:scale-95',
                     !isDark ? 'bg-recessed text-ink' : 'text-muted hover:text-ink',
                   )}
                 >
@@ -142,7 +150,7 @@ export function Header({
                   aria-pressed={isDark}
                   title={isDark ? '深色模式（当前）' : '切换到深色模式'}
                   className={cn(
-                    'grid h-7 w-7 place-items-center rounded-[3px] transition-colors duration-300 ease-editorial active:translate-y-px',
+                    'grid h-7 w-7 place-items-center rounded-chip transition-colors duration-300 ease-editorial active:scale-95',
                     isDark ? 'bg-recessed text-ink' : 'text-muted hover:text-ink',
                   )}
                 >
@@ -192,7 +200,7 @@ export function Header({
                   </span>
                   <span>{item.label}</span>
                   {'showCount' in item && item.showCount ? (
-                    <span className="inline-flex h-4 min-w-[17px] items-center justify-center rounded-[3px] bg-forest px-1 font-mono text-[9px] font-bold leading-none text-paper">
+                    <span className="inline-flex h-4 min-w-[17px] items-center justify-center rounded-chip bg-forest px-1 font-mono text-[9px] font-bold leading-none text-on-accent">
                       {selectedCount}
                     </span>
                   ) : null}
@@ -200,6 +208,14 @@ export function Header({
               );
             })}
           </nav>
+
+          {/* 移动 / 平板菜单：3 合 1 风格切换行（< lg） */}
+          <div className="-mx-4 flex items-center gap-2.5 border-t border-line px-4 py-2 lg:hidden">
+            <span className="shrink-0 font-mono text-[9px] font-semibold uppercase tracking-[0.18em] text-muted">
+              Style
+            </span>
+            <StyleSwitcher variant="mobile" styleId={styleId} onSelect={onSelectStyle} />
+          </div>
         </div>
       </header>
     </>

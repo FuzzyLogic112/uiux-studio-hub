@@ -86,7 +86,7 @@ export function StackBuilder({
   };
 
   return (
-    <section id="builder" className="relative scroll-mt-32 border-t border-line py-16 sm:py-24">
+    <section id="builder" className="relative scroll-mt-44 border-t border-line py-16 sm:py-24 md:scroll-mt-32">
       <div className="container-page">
         <SectionHeading
           eyebrow="03 · 套件组合器"
@@ -106,7 +106,7 @@ export function StackBuilder({
                 onClick={() => handlePreset(preset)}
                 aria-pressed={active}
                 className={cn(
-                  'group relative overflow-hidden rounded-[4px] border bg-surface p-4 text-left shadow-card transition-all duration-300 ease-editorial hover:-translate-y-0.5 hover:shadow-elev active:translate-y-0',
+                  'group relative overflow-hidden rounded-card border bg-surface p-4 text-left shadow-card transition-all duration-300 ease-editorial hover:-translate-y-0.5 hover:shadow-elev active:translate-y-0',
                   active ? 'border-forest' : 'border-line hover:border-line-strong',
                 )}
               >
@@ -115,7 +115,7 @@ export function StackBuilder({
                     Menu · P-0{index + 1}
                   </span>
                   {active ? (
-                    <span className="whitespace-nowrap rounded-[3px] bg-forest px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-[0.1em] text-paper">
+                    <span className="whitespace-nowrap rounded-chip bg-forest px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-[0.1em] text-on-accent">
                       已点
                     </span>
                   ) : null}
@@ -123,9 +123,9 @@ export function StackBuilder({
                 <span className="mt-2.5 flex items-center gap-2.5">
                   <span
                     className={cn(
-                      'grid h-8 w-8 shrink-0 place-items-center rounded-[3px] border transition-colors duration-300 ease-editorial',
+                      'grid h-8 w-8 shrink-0 place-items-center rounded-chip border transition-colors duration-300 ease-editorial',
                       active
-                        ? 'border-forest bg-forest text-paper'
+                        ? 'border-forest bg-forest text-on-accent'
                         : 'border-line bg-recessed text-forest',
                     )}
                   >
@@ -210,7 +210,7 @@ export function StackBuilder({
                             aria-checked={checked}
                             onClick={() => onToggle(tool.id)}
                             className={cn(
-                              'group flex w-full items-center gap-2.5 rounded-[3px] border px-3 py-2 text-left transition-all duration-300 ease-editorial active:translate-y-px',
+                              'group flex w-full items-center gap-2.5 rounded-card border px-3 py-2 text-left transition-all duration-300 ease-editorial active:translate-y-px',
                               checked
                                 ? 'border-forest/60 bg-forest/[0.06]'
                                 : 'border-line bg-surface hover:border-line-strong hover:bg-recessed/60',
@@ -221,7 +221,7 @@ export function StackBuilder({
                               className={cn(
                                 'grid h-[18px] w-[18px] shrink-0 place-items-center rounded-[4px] border transition-colors duration-300 ease-editorial',
                                 checked
-                                  ? 'border-forest bg-forest text-paper'
+                                  ? 'border-forest bg-forest text-on-accent'
                                   : 'border-line-strong bg-surface',
                               )}
                             >
@@ -260,29 +260,29 @@ export function StackBuilder({
 
           {/* 右：实时生成结果（深林绿摘要面板 + 纸面输出） */}
           <div className="space-y-4 lg:sticky lg:top-24">
-            <div className="overflow-hidden rounded-[4px] border border-line bg-surface shadow-elev">
-              {/* 深林绿摘要面板 */}
-              <div className="relative bg-panel px-5 py-5 text-[#F7F2E9] sm:px-6">
+            <div className="overflow-hidden rounded-card border border-line bg-surface shadow-elev">
+              {/* 摘要面板（颜色随当前风格 token：深林绿 / 信号橙石墨 / 极光深空） */}
+              <div className="relative bg-panel px-5 py-5 text-panel-ink sm:px-6">
                 <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[2px] bg-bronze" />
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div>
-                    <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.22em] text-[#C5A46D]">
+                    <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.22em] text-panel-accent">
                       Bespoke Order · 专栏点单摘要
                     </p>
                     <h3 className="mt-1.5 flex items-center gap-2 font-serif text-[21px] font-bold leading-tight">
-                      <Terminal className="h-4 w-4 text-[#C5A46D]" />
+                      <Terminal className="h-4 w-4 text-panel-accent" />
                       实时生成结果
                     </h3>
                   </div>
-                  <span className="inline-flex items-center gap-1.5 rounded-[3px] border border-[#F7F2E9]/20 px-2 py-1 font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-[#F7F2E9]">
-                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#C5A46D]" />
+                  <span className="inline-flex items-center gap-1.5 rounded-chip border border-panel-ink/20 px-2 py-1 font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-panel-ink">
+                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-panel-accent" />
                     实时同步
                   </span>
                 </div>
 
                 <p className="mt-3 font-serif text-[40px] leading-none tabular-nums">
                   {ordered.length}
-                  <span className="ml-1.5 font-mono text-[11px] font-normal uppercase tracking-[0.12em] text-[#F7F2E9]/70">
+                  <span className="ml-1.5 font-mono text-[11px] font-normal uppercase tracking-[0.12em] text-panel-ink/70">
                     / {TOOLS.length} 件已点
                   </span>
                 </p>
@@ -294,9 +294,9 @@ export function StackBuilder({
                       return (
                         <span
                           key={tool.id}
-                          className="inline-flex items-center gap-1.5 rounded-[3px] border border-[#F7F2E9]/20 bg-[#F7F2E9]/[0.08] px-2 py-0.5 font-mono text-[10px] text-[#F7F2E9]"
+                          className="inline-flex items-center gap-1.5 rounded-chip border border-panel-ink/20 bg-panel-ink/[0.08] px-2 py-0.5 font-mono text-[10px] text-panel-ink"
                         >
-                          <span className="font-serif italic text-[#C5A46D]">
+                          <span className="font-serif italic text-panel-accent">
                             {ROMAN[stage.index - 1]}
                           </span>
                           {tool.name}
@@ -305,7 +305,7 @@ export function StackBuilder({
                     })}
                   </div>
                 ) : (
-                  <p className="mt-3 text-[12px] leading-relaxed text-[#F7F2E9]/70">
+                  <p className="mt-3 text-[12px] leading-relaxed text-panel-ink/70">
                     从左侧点单单页勾选至少一件神器，或点选上方的 MENU 预设。
                   </p>
                 )}
@@ -313,7 +313,7 @@ export function StackBuilder({
 
               {ordered.length === 0 ? (
                 <div className="flex flex-col items-center justify-center px-6 py-14 text-center">
-                  <div className="grid h-12 w-12 place-items-center rounded-[4px] border border-line bg-recessed text-bronze-ink">
+                  <div className="grid h-12 w-12 place-items-center rounded-card border border-line bg-recessed text-bronze-ink">
                     <Sparkles className="h-5 w-5" />
                   </div>
                   <h4 className="mt-4 font-serif text-[18px] font-bold text-ink">
