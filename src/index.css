@@ -1,0 +1,232 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    /* Editorial Luxury · 暖羊皮纸 (Warm Parchment) */
+    --c-paper: 250 246 238; /* #FAF6EE 页面底色 */
+    --c-surface: 255 253 249; /* #FFFDF9 抬起 folio / 卡片表面 */
+    --c-recessed: 242 236 224; /* #F2ECE0 凹槽 / 代码块 */
+    --c-ink: 22 20 18; /* #161412 主油墨 */
+    --c-muted: 94 88 79; /* #5E584F 次级油墨 */
+    --c-line: 221 212 196; /* #DDD4C4 发丝描边 */
+    --c-line-strong: 190 178 158; /* #BEB29E 强调描边 */
+    --c-forest: 27 67 50; /* #1B4332 深林绿（主强调） */
+    --c-forest-hover: 20 51 38; /* #143326 */
+    --c-panel: 27 67 50; /* #1B4332 深林绿摘要面板 */
+    --c-bronze: 197 164 109; /* #C5A46D 古铜金（分隔线 / 篇章标记 / 进度线） */
+    --c-bronze-ink: 138 106 53; /* #8A6A35 深青铜（小字高对比） */
+    --c-ok: 22 101 52; /* #166534 */
+    --c-shadow: 22 20 18;
+
+    --shadow-card: 0 1px 0 rgb(22 20 18 / 0.03), 0 1px 3px rgb(22 20 18 / 0.04);
+    --shadow-elev: 0 2px 6px rgb(22 20 18 / 0.05), 0 14px 32px -14px rgb(22 20 18 / 0.16);
+    --shadow-elev-lg: 0 6px 16px rgb(22 20 18 / 0.08), 0 32px 64px -24px rgb(22 20 18 / 0.28);
+  }
+
+  .dark {
+    color-scheme: dark;
+    /* Evening Study · 夜间书房 */
+    --c-paper: 18 16 14; /* #12100E 页面底色 */
+    --c-surface: 27 24 21; /* #1B1815 表面 */
+    --c-recessed: 36 32 28; /* #24201C 凹槽 */
+    --c-ink: 242 236 225; /* #F2ECE1 主油墨 */
+    --c-muted: 163 154 140; /* #A39A8C 次级油墨 */
+    --c-line: 51 45 38; /* #332D26 描边 */
+    --c-line-strong: 86 77 65; /* #564D41 */
+    --c-forest: 82 183 136; /* #52B788 鼠尾草森林绿 */
+    --c-forest-hover: 104 199 154; /* #68C79A */
+    --c-panel: 30 58 47; /* #1E3A2F 深林绿面板 */
+    --c-bronze: 197 164 109; /* #C5A46D */
+    --c-bronze-ink: 210 180 130; /* #D2B482 */
+    --c-ok: 82 183 136; /* #52B788 */
+    --c-shadow: 0 0 0;
+
+    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.45);
+    --shadow-elev: 0 2px 6px rgb(0 0 0 / 0.4), 0 14px 32px -14px rgb(0 0 0 / 0.65);
+    --shadow-elev-lg: 0 6px 16px rgb(0 0 0 / 0.5), 0 32px 64px -24px rgb(0 0 0 / 0.75);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-paper text-ink antialiased transition-colors duration-300;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text',
+      'Helvetica Neue', Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+      'Noto Sans SC', 'Noto Sans CJK SC', 'Noto Sans CJK KR', 'WenQuanYi Zen Hei', system-ui,
+      sans-serif;
+    /* 极淡的纸面颗粒，让暖羊皮纸有手感但不抢戏 */
+    background-image: radial-gradient(rgb(var(--c-ink) / 0.028) 0.5px, transparent 0.5px);
+    background-size: 4px 4px;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* 社论衬线展示字体（与 tailwind font-serif 一致，供非 Tailwind 上下文使用） */
+  .font-display {
+    font-family: Georgia, 'Songti SC', 'Noto Serif SC', 'Source Han Serif CN',
+      'Noto Serif CJK SC', 'Noto Serif CJK KR', 'STSong', 'SimSun', serif;
+  }
+
+  code,
+  pre,
+  kbd,
+  samp {
+    font-family: ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono',
+      monospace;
+  }
+
+  ::selection {
+    background-color: rgb(var(--c-bronze) / 0.38);
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-forest ring-offset-2 ring-offset-paper;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  /* 暖羊皮纸 folio 卡片：1px 发丝描边 + 克制的纸面投影 */
+  .card-surface {
+    @apply rounded-[4px] border border-line bg-surface shadow-card;
+  }
+
+  /* 悬停时轻微抬起 + 描边加深（不做夸张位移） */
+  .card-hover {
+    @apply transition-all duration-300 ease-editorial hover:border-line-strong hover:shadow-elev;
+  }
+
+  .code-surface {
+    @apply rounded-[3px] border border-line bg-recessed font-mono text-ink;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-[3px] border border-line px-2 py-0.5 font-mono text-[10.5px] font-medium leading-tight;
+  }
+
+  .eyebrow {
+    @apply font-mono text-[10.5px] font-semibold uppercase tracking-[0.22em];
+  }
+
+  .spec-label {
+    @apply font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-muted;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-[4px] px-5 py-2.5 text-sm font-semibold transition-all duration-300 ease-editorial active:translate-y-px disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  /* 深林绿矩形主按钮（4px 圆角）：纸色文字 + 极轻顶部高光 + 箭头右滑 4px */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-[4px] border px-5 py-2.5 text-sm font-semibold transition-all duration-300 ease-editorial active:translate-y-px disabled:pointer-events-none disabled:opacity-50;
+    border-color: rgb(var(--c-forest));
+    background-color: rgb(var(--c-forest));
+    color: rgb(var(--c-paper));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1), 0 1px 2px rgb(22 20 18 / 0.16);
+  }
+
+  .btn-primary:hover {
+    background-color: rgb(var(--c-forest-hover));
+    border-color: rgb(var(--c-forest-hover));
+  }
+
+  .btn-primary .cta-arrow {
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .btn-primary:hover .cta-arrow,
+  .btn-primary:focus-visible .cta-arrow {
+    transform: translateX(4px);
+  }
+
+  /* 次级矩形按钮：透明底 + 发丝描边 */
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-[4px] border px-5 py-2.5 text-sm font-semibold text-ink transition-all duration-300 ease-editorial hover:border-line-strong hover:bg-recessed active:translate-y-px disabled:pointer-events-none disabled:opacity-50;
+    border-color: rgb(var(--c-line));
+    background-color: transparent;
+  }
+
+  .key-sm {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-[4px] border px-3.5 py-2 text-xs font-semibold text-ink transition-all duration-300 ease-editorial hover:border-line-strong hover:bg-recessed active:translate-y-px;
+    border-color: rgb(var(--c-line));
+    background-color: rgb(var(--c-surface));
+  }
+
+  .icon-btn {
+    @apply inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[4px] border text-ink transition-all duration-300 ease-editorial hover:border-line-strong hover:bg-recessed active:translate-y-px;
+    border-color: rgb(var(--c-line));
+    background-color: transparent;
+  }
+
+  /* 青铜细线标记（篇章 / 分隔） */
+  .bronze-rule {
+    @apply h-px w-full bg-bronze;
+  }
+}
+
+/* ────────────── 社论排版底纹与滚动条 ────────────── */
+
+/* 极淡的稿纸横线，只用于封面顶部 */
+.bg-editorial-rules {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 31px,
+    rgb(var(--c-ink) / 0.045) 31px,
+    rgb(var(--c-ink) / 0.045) 32px
+  );
+}
+
+.mask-fade-b {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 42%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 42%, transparent 100%);
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* 细滚动条 */
+.thin-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb {
+  background: rgb(var(--c-ink) / 0.18);
+  border-radius: 2px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--c-bronze) / 0.75);
+}
