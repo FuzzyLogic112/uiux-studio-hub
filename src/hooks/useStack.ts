@@ -18,7 +18,7 @@ function loadInitialSelection(): string[] {
     if (Array.isArray(parsed)) {
       const valid = new Set(TOOLS.map((tool) => tool.id));
       const filtered = parsed.filter((id): id is string => typeof id === 'string' && valid.has(id));
-      return filtered;
+      return [...new Set(filtered)];
     }
   } catch {
     // 数据损坏时回退到默认预设
